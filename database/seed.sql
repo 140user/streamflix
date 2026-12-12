@@ -5,7 +5,10 @@ INSERT INTO categories (name, slug) VALUES
 ('Action', 'action'),
 ('Science-Fiction', 'science-fiction'),
 ('Comédie', 'comedie'),
-('Documentaire', 'documentaire');
+('Documentaire', 'documentaire'),
+('Drame', 'drame'),
+('Horreur', 'horreur'),
+('Thriller', 'thriller');
 
 -- Vidéos de test (flux MP4 libres de droits pour tester le lecteur HTML5)
 INSERT INTO videos (title, description, type, release_year, duration_minutes, poster_url, video_url, category_id) VALUES
