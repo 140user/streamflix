@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sf-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22B5A5" />
+      <stop offset="100%" stop-color="#1B998B" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#091413" stroke="url(#sf-grad)" stroke-width="3" />
+  <path d="M25 19L47 32L25 45V19Z" fill="url(#sf-grad)" />
+</svg>
