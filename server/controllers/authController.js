@@ -1,23 +1,33 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
+const { logEvent } = require('../services/nosqlLogger');
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const getCookieOptions = () => ({
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax'
+});
 
 // Inscription d'un nouvel utilisateur
 exports.register = async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const rawUsername = typeof req.body.username === 'string' ? req.body.username.trim() : '';
+        const rawEmail = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+        const password = typeof req.body.password === 'string' ? req.body.password : '';
 
-        // Validation basique des champs obligatoires
-        if (!username || !email || !password || password.length < 6) {
+        if (rawUsername.length < 2 || rawUsername.length > 50 || !EMAIL_REGEX.test(rawEmail) || password.length < 6) {
             return res.status(400).json({
-                message: 'Veuillez fournir un pseudo, un email valide et un mot de passe (6 caractères min).'
+                message: 'Veuillez fournir un pseudo (2 à 50 car.), un email valide et un mot de passe (6 caractères min).'
             });
         }
 
         // Vérifier si l'email ou le pseudo existe déjà (requête préparée)
         const [existing] = await pool.query(
             'SELECT id FROM users WHERE email = ? OR username = ?',
-            [email, username]
+            [rawEmail, rawUsername]
         );
 
         if (existing.length > 0) {
@@ -29,8 +39,10 @@ exports.register = async (req, res) => {
 
         const [result] = await pool.query(
             'INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)',
-            [username, email, passwordHash, 'user']
+            [rawUsername, rawEmail, passwordHash, 'user']
         );
+
+        await logEvent('USER_REGISTERED', { userId: result.insertId, username: rawUsername });
 
         res.status(201).json({
             message: 'Compte créé avec succès !',
@@ -45,15 +57,16 @@ exports.register = async (req, res) => {
 // Connexion et envoi du JWT dans un cookie HttpOnly
 exports.login = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const rawEmail = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+        const password = typeof req.body.password === 'string' ? req.body.password : '';
 
-        if (!email || !password) {
+        if (!rawEmail || !password) {
             return res.status(400).json({ message: 'Email et mot de passe requis.' });
         }
 
         const [users] = await pool.query(
             'SELECT id, username, email, password_hash, role FROM users WHERE email = ?',
-            [email]
+            [rawEmail]
         );
 
         if (users.length === 0) {
@@ -76,11 +89,11 @@ exports.login = async (req, res) => {
 
         // Stockage du token en cookie HttpOnly (inaccessible au JavaScript client -> protection XSS)
         res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
+            ...getCookieOptions(),
             maxAge: 24 * 60 * 60 * 1000 // 24 heures
         });
+
+        await logEvent('USER_LOGIN', { userId: user.id, username: user.username, role: user.role });
 
         res.json({
             message: 'Connexion réussie',
@@ -99,7 +112,7 @@ exports.login = async (req, res) => {
 
 // Déconnexion
 exports.logout = (req, res) => {
-    res.clearCookie('token');
+    res.clearCookie('token', getCookieOptions());
     res.json({ message: 'Déconnexion réussie.' });
 };
 

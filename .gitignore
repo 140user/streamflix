@@ -17,5 +17,6 @@ build/
 # Logs et fichiers système
 *.log
 npm-debug.log*
+server/logs/
 .DS_Store
 Thumbs.db
