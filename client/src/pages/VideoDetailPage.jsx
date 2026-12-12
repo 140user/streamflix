@@ -8,6 +8,7 @@ export default function VideoDetailPage() {
   const { user } = useAuth();
   const [video, setVideo] = useState(null);
   const [message, setMessage] = useState('');
+  const [added, setAdded] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -26,57 +27,111 @@ export default function VideoDetailPage() {
     try {
       const data = await apiFetch(`/user/favorites/${id}`, { method: 'POST' });
       setMessage(data.message);
+      setAdded(true);
     } catch (err) {
       setMessage(err.message);
     }
   };
 
-  if (error) return <main className="container" style={{ padding: '2rem 1rem' }}>{error}</main>;
-  if (!video) return <main className="container" style={{ padding: '2rem 1rem' }}>Chargement...</main>;
+  if (error) return <main className="container" style={{ padding: '2.5rem 1.25rem' }}><div className="status-banner">{error}</div></main>;
+  if (!video) return <main className="container" style={{ padding: '2.5rem 1.25rem' }}>Chargement de la vidéo...</main>;
 
   return (
-    <main className="container" style={{ padding: '2rem 1rem' }}>
-      <Link to="/catalogue" style={{ color: 'var(--text-secondary)', display: 'inline-block', marginBottom: '1rem' }}>
-        ← Retour au catalogue
+    <main className="container" style={{ padding: '2rem 1.25rem' }}>
+      <Link
+        to="/catalogue"
+        style={{
+          color: 'var(--text-secondary)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '0.45rem',
+          marginBottom: '1.25rem',
+          fontSize: '0.92rem',
+          fontWeight: 500
+        }}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Retour au catalogue</span>
       </Link>
 
-      {/* Lecteur Vidéo HTML5 */}
-      <div style={{ marginBottom: '1.5rem', backgroundColor: '#000', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
+      {/* Lecteur Vidéo HTML5 avec cadre cinéma */}
+      <div style={{
+        marginBottom: '1.75rem',
+        backgroundColor: '#000',
+        borderRadius: 'var(--radius)',
+        overflow: 'hidden',
+        border: '1px solid var(--border-color)',
+        boxShadow: '0 20px 48px rgba(0, 0, 0, 0.65)'
+      }}>
         <video
           controls
           poster={video.poster_url}
           onPlay={handlePlay}
-          style={{ width: '100%', maxHeight: '70vh', display: 'block' }}
+          style={{ width: '100%', maxHeight: '72vh', display: 'block' }}
         >
           <source src={video.video_url} type="video/mp4" />
           Votre navigateur ne supporte pas la lecture vidéo HTML5.
         </video>
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-        <div>
-          <h1>{video.title}</h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-            {video.category_name} • {video.type === 'film' ? 'Film' : 'Série'} • {video.release_year} • {video.duration_minutes} min
-          </p>
+      {/* Fiche détaillée */}
+      <div style={{
+        backgroundColor: 'var(--bg-secondary)',
+        border: '1px solid var(--border-color)',
+        borderRadius: 'var(--radius)',
+        padding: '1.75rem'
+      }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', marginBottom: '1.25rem' }}>
+          <div>
+            <h1 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.25rem)', marginBottom: '0.65rem' }}>{video.title}</h1>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <span className="meta-chip" style={{ color: 'var(--accent-hover)', borderColor: 'rgba(27, 153, 139, 0.4)' }}>
+                {video.category_name}
+              </span>
+              <span className="meta-chip">{video.type === 'film' ? 'Film' : 'Série'}</span>
+              <span className="meta-chip">{video.release_year}</span>
+              <span className="meta-chip">{video.duration_minutes} min</span>
+            </div>
+          </div>
+
+          {user ? (
+            <button
+              type="button"
+              className={added ? 'btn btn-primary' : 'btn btn-secondary'}
+              onClick={handleAddFavorite}
+            >
+              {added ? (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              )}
+              <span>{added ? 'Dans Ma Liste' : 'Ajouter à Ma Liste'}</span>
+            </button>
+          ) : (
+            <Link to="/login" className="btn btn-secondary">
+              Se connecter pour sauvegarder
+            </Link>
+          )}
         </div>
 
-        {user ? (
-          <button className="btn btn-secondary" onClick={handleAddFavorite}>
-            + Ajouter à Ma Liste
-          </button>
-        ) : (
-          <Link to="/login" className="btn btn-secondary">
-            Connectez-vous pour ajouter aux favoris
-          </Link>
+        {message && (
+          <div role="status" className="status-banner" style={{ marginBottom: '1.25rem' }}>
+            {message}
+          </div>
         )}
+
+        <p style={{ maxWidth: '70ch', lineHeight: 1.75, color: 'var(--text-primary)', fontSize: '0.98rem' }}>
+          {video.description}
+        </p>
       </div>
-
-      {message && <p style={{ marginTop: '1rem', color: 'var(--accent)' }}>{message}</p>}
-
-      <p style={{ marginTop: '1.5rem', maxWidth: '800px', lineHeight: 1.7 }}>
-        {video.description}
-      </p>
     </main>
   );
 }
