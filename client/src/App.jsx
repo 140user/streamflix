@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import PrivacyNotice from './components/PrivacyNotice';
+import FloatingContact from './components/FloatingContact';
 import HomePage from './pages/HomePage';
 import CataloguePage from './pages/CataloguePage';
 import VideoDetailPage from './pages/VideoDetailPage';
@@ -34,6 +37,9 @@ export default function App() {
             <ProtectedRoute adminOnly><AdminPage /></ProtectedRoute>
           } />
         </Routes>
+        <Footer />
+        <PrivacyNotice />
+        <FloatingContact />
       </BrowserRouter>
     </AuthProvider>
   );
