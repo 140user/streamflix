@@ -1,10 +1,20 @@
 import { Link } from 'react-router-dom';
 
 export default function VideoCard({ video }) {
+  const handleImgError = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = '/poster-fallback.svg';
+  };
+
   return (
     <Link to={`/video/${video.id}`} className="video-card">
       <div className="video-card-thumb">
-        <img src={video.poster_url} alt={`Affiche de ${video.title}`} loading="lazy" />
+        <img
+          src={video.poster_url}
+          alt={`Affiche de ${video.title}`}
+          loading="lazy"
+          onError={handleImgError}
+        />
         <div className="video-card-play" aria-hidden="true">
           <span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">

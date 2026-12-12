@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#162D2A"/>
+      <stop offset="100%" stop-color="#091413"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="320" cy="165" r="42" fill="#10211F" stroke="#1B998B" stroke-width="3"/>
+  <path d="M310 147L340 165L310 183V147Z" fill="#22B5A5"/>
+  <text x="320" y="238" text-anchor="middle" fill="#9DB5B2" font-family="system-ui, sans-serif" font-size="18" font-weight="600">STREAMFLIX</text>
+</svg>

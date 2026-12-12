@@ -1,40 +1,84 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiFetch } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import VideoCard from '../components/VideoCard';
 
 export default function VideoDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
   const [video, setVideo] = useState(null);
+  const [related, setRelated] = useState([]);
+  const [isFavorite, setIsFavorite] = useState(false);
   const [message, setMessage] = useState('');
-  const [added, setAdded] = useState(false);
   const [error, setError] = useState('');
+  const hasLoggedPlay = useRef(false);
 
   useEffect(() => {
+    hasLoggedPlay.current = false;
+    setMessage('');
+    setError('');
+
     apiFetch(`/videos/${id}`)
-      .then((data) => setVideo(data.video))
+      .then((data) => {
+        setVideo(data.video);
+        if (data.video?.category_slug) {
+          apiFetch(`/videos?category=${data.video.category_slug}`)
+            .then((catData) => {
+              setRelated(catData.videos.filter((v) => v.id !== data.video.id).slice(0, 4));
+            })
+            .catch(console.error);
+        }
+      })
       .catch((err) => setError(err.message));
-  }, [id]);
+
+    if (user) {
+      apiFetch('/user/favorites')
+        .then((favData) => {
+          const found = favData.favorites.some((f) => String(f.id) === String(id));
+          setIsFavorite(found);
+        })
+        .catch(console.error);
+    } else {
+      setIsFavorite(false);
+    }
+  }, [id, user]);
 
   const handlePlay = () => {
-    if (user) {
+    if (user && !hasLoggedPlay.current) {
+      hasLoggedPlay.current = true;
       apiFetch(`/user/history/${id}`, { method: 'POST' }).catch(console.error);
     }
   };
 
-  const handleAddFavorite = async () => {
+  const handleToggleFavorite = async () => {
     try {
-      const data = await apiFetch(`/user/favorites/${id}`, { method: 'POST' });
-      setMessage(data.message);
-      setAdded(true);
+      if (isFavorite) {
+        const data = await apiFetch(`/user/favorites/${id}`, { method: 'DELETE' });
+        setIsFavorite(false);
+        setMessage(data.message);
+      } else {
+        const data = await apiFetch(`/user/favorites/${id}`, { method: 'POST' });
+        setIsFavorite(true);
+        setMessage(data.message);
+      }
     } catch (err) {
       setMessage(err.message);
     }
   };
 
-  if (error) return <main className="container" style={{ padding: '2.5rem 1.25rem' }}><div className="status-banner">{error}</div></main>;
-  if (!video) return <main className="container" style={{ padding: '2.5rem 1.25rem' }}>Chargement de la vidéo...</main>;
+  if (error) {
+    return (
+      <main className="container" style={{ padding: '2.5rem 1.25rem' }}>
+        <div className="status-banner" style={{ marginBottom: '1rem' }}>{error}</div>
+        <Link to="/catalogue" className="btn btn-secondary">Retour au catalogue</Link>
+      </main>
+    );
+  }
+
+  if (!video) {
+    return <main className="container" style={{ padding: '2.5rem 1.25rem' }}>Chargement de la vidéo...</main>;
+  }
 
   return (
     <main className="container" style={{ padding: '2rem 1.25rem' }}>
@@ -67,8 +111,9 @@ export default function VideoDetailPage() {
         boxShadow: '0 20px 48px rgba(0, 0, 0, 0.65)'
       }}>
         <video
+          key={video.video_url}
           controls
-          poster={video.poster_url}
+          poster={video.poster_url || '/poster-fallback.svg'}
           onPlay={handlePlay}
           style={{ width: '100%', maxHeight: '72vh', display: 'block' }}
         >
@@ -100,10 +145,11 @@ export default function VideoDetailPage() {
           {user ? (
             <button
               type="button"
-              className={added ? 'btn btn-primary' : 'btn btn-secondary'}
-              onClick={handleAddFavorite}
+              aria-pressed={isFavorite}
+              className={isFavorite ? 'btn btn-primary' : 'btn btn-secondary'}
+              onClick={handleToggleFavorite}
             >
-              {added ? (
+              {isFavorite ? (
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
@@ -113,7 +159,7 @@ export default function VideoDetailPage() {
                   <line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
               )}
-              <span>{added ? 'Dans Ma Liste' : 'Ajouter à Ma Liste'}</span>
+              <span>{isFavorite ? 'Dans Ma Liste' : 'Ajouter à Ma Liste'}</span>
             </button>
           ) : (
             <Link to="/login" className="btn btn-secondary">
@@ -132,6 +178,20 @@ export default function VideoDetailPage() {
           {video.description}
         </p>
       </div>
+
+      {/* Recommandations de la même catégorie */}
+      {related.length > 0 && (
+        <section style={{ marginTop: '3rem' }}>
+          <h2 style={{ fontSize: '1.35rem', marginBottom: '1.15rem' }}>
+            Titres similaires en {video.category_name}
+          </h2>
+          <div className="video-grid">
+            {related.map((item) => (
+              <VideoCard key={item.id} video={item} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

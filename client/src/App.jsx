@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -13,10 +13,24 @@ import { LoginPage, RegisterPage } from './pages/AuthPages';
 
 function ProtectedRoute({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
-  if (loading) return <p className="container" style={{ padding: '2rem 1rem' }}>Chargement...</p>;
+  if (loading) return <p className="container" style={{ padding: '2rem 1.25rem' }}>Chargement...</p>;
   if (!user) return <Navigate to="/login" replace />;
   if (adminOnly && user.role !== 'admin') return <Navigate to="/" replace />;
   return children;
+}
+
+function NotFoundPage() {
+  return (
+    <main className="container" style={{ padding: '4rem 1.25rem', textAlign: 'center' }}>
+      <h1 style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>Page introuvable (404)</h1>
+      <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
+        La page que vous recherchez n'existe pas ou a été déplacée.
+      </p>
+      <Link to="/" className="btn btn-primary">
+        Retourner à l'accueil
+      </Link>
+    </main>
+  );
 }
 
 export default function App() {
@@ -36,6 +50,7 @@ export default function App() {
           <Route path="/admin" element={
             <ProtectedRoute adminOnly><AdminPage /></ProtectedRoute>
           } />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <Footer />
         <PrivacyNotice />
