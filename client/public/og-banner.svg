@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091413"/>
+      <stop offset="55%" stop-color="#10211F"/>
+      <stop offset="100%" stop-color="#071110"/>
+    </linearGradient>
+    <radialGradient id="og-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 220) rotate(25) scale(520 340)">
+      <stop offset="0%" stop-color="#1B998B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#091413" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-accent" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CE0CC"/>
+      <stop offset="100%" stop-color="#1B998B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <rect width="1200" height="630" fill="url(#og-glow)"/>
+  <g transform="translate(110, 175)">
+    <rect x="0" y="0" width="88" height="88" rx="22" fill="#10211F" stroke="url(#og-accent)" stroke-width="5"/>
+    <path d="M34 25L65 44L34 63V25Z" fill="url(#og-accent)"/>
+    <text x="116" y="61" fill="#F2F7F6" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">
+      STREAM<tspan fill="#22B5A5">FLIX</tspan>
+    </text>
+  </g>
+  <text x="110" y="340" fill="#F2F7F6" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700">
+    Films &amp; Séries en Streaming HD
+  </text>
+  <text x="110" y="400" fill="#A6BFBC" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="400">
+    Action · Science-Fiction · Thriller · Drame · Horreur · Comédie · Documentaire
+  </text>
+  <rect x="110" y="455" width="310" height="58" rx="29" fill="url(#og-accent)"/>
+  <text x="265" y="492" text-anchor="middle" fill="#041513" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">
+    Web &amp; Mobile Instantané
+  </text>
+</svg>

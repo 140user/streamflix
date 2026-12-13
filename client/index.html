@@ -3,13 +3,64 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#091413" />
+    <meta
+      name="description"
+      content="StreamFlix — Plateforme de streaming de films et séries en haute définition sur web et mobile. Découvrez nos catalogues Action, Science-Fiction, Thriller, Drame, Horreur, Comédie et Documentaire."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Rehamnia Amine" />
+
+    <!-- Open Graph / Partage Réseaux Sociaux -->
+    <meta property="og:site_name" content="StreamFlix" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="StreamFlix — Films &amp; Séries en Streaming HD" />
+    <meta
+      property="og:description"
+      content="Regardez vos films et séries préférés en streaming HD sur web et mobile. Créez votre liste personnalisée en un clic."
+    />
+    <meta property="og:url" content="http://localhost:5173/" />
+    <meta property="og:image" content="http://localhost:5173/og-banner.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StreamFlix — Films &amp; Séries en Streaming HD" />
+    <meta
+      name="twitter:description"
+      content="Plateforme de streaming HD responsive : films, séries originales, recherche instantanée et liste de favoris."
+    />
+    <meta name="twitter:image" content="http://localhost:5173/og-banner.svg" />
+
+    <link rel="canonical" href="http://localhost:5173/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-    <title>StreamFlix — Films & Séries en streaming</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <title>StreamFlix — Films &amp; Séries en Streaming HD</title>
+
+    <!-- Données structurées Schema.org (SEO Rich Snippets) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "StreamFlix",
+        "url": "http://localhost:5173/",
+        "inLanguage": "fr-FR",
+        "description": "Plateforme web et web mobile de streaming de films et séries en haute définition.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "http://localhost:5173/catalogue?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
   </head>
   <body>
+    <noscript>Veuillez activer JavaScript pour profiter du lecteur vidéo StreamFlix.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
