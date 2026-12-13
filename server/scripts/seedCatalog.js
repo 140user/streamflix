@@ -13,6 +13,7 @@ const CATEGORIES = [
     { name: 'Thriller', slug: 'thriller' }
 ];
 
+// Flux MP4 libres de droits et affiches vérifiées (HTTP 200 OK)
 const CATALOG = [
     {
         title: 'Horizon Orbital',
@@ -21,7 +22,7 @@ const CATALOG = [
         release_year: 2025,
         duration_minutes: 58,
         poster_url: 'https://images.unsplash.com/photo-1454789548928-9efd52dc4031?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+        video_url: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
         category_slug: 'science-fiction'
     },
     {
@@ -31,7 +32,7 @@ const CATALOG = [
         release_year: 2025,
         duration_minutes: 131,
         poster_url: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+        video_url: 'https://media.w3.org/2010/05/video/movie_300.mp4',
         category_slug: 'thriller'
     },
     {
@@ -41,7 +42,7 @@ const CATALOG = [
         release_year: 2024,
         duration_minutes: 118,
         poster_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        video_url: 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4',
         category_slug: 'action'
     },
     {
@@ -51,7 +52,7 @@ const CATALOG = [
         release_year: 2024,
         duration_minutes: 102,
         poster_url: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+        video_url: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
         category_slug: 'horreur'
     },
     {
@@ -61,7 +62,7 @@ const CATALOG = [
         release_year: 2024,
         duration_minutes: 124,
         poster_url: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        video_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
         category_slug: 'drame'
     },
     {
@@ -71,7 +72,7 @@ const CATALOG = [
         release_year: 2024,
         duration_minutes: 34,
         poster_url: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        video_url: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
         category_slug: 'comedie'
     },
     {
@@ -81,7 +82,7 @@ const CATALOG = [
         release_year: 2023,
         duration_minutes: 86,
         poster_url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        video_url: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4',
         category_slug: 'documentaire'
     },
     {
@@ -91,7 +92,7 @@ const CATALOG = [
         release_year: 2023,
         duration_minutes: 44,
         poster_url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        video_url: 'https://media.w3.org/2010/05/video/movie_300.mp4',
         category_slug: 'horreur'
     },
     {
@@ -100,8 +101,8 @@ const CATALOG = [
         type: 'serie',
         release_year: 2023,
         duration_minutes: 52,
-        poster_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/SubaruOutbackOnStreetAndDirt.jpg',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',
+        poster_url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=960&q=80',
+        video_url: 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4',
         category_slug: 'action'
     },
     {
@@ -111,7 +112,7 @@ const CATALOG = [
         release_year: 2023,
         duration_minutes: 48,
         poster_url: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4',
+        video_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
         category_slug: 'drame'
     },
     {
@@ -120,8 +121,8 @@ const CATALOG = [
         type: 'serie',
         release_year: 2022,
         duration_minutes: 45,
-        poster_url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+        poster_url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=960&q=80',
+        video_url: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4',
         category_slug: 'documentaire'
     },
     {
@@ -131,7 +132,7 @@ const CATALOG = [
         release_year: 2024,
         duration_minutes: 50,
         poster_url: 'https://images.unsplash.com/photo-1709996165626-7f9fbd981aba?auto=format&fit=crop&w=960&q=80',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4',
+        video_url: 'https://media.w3.org/2010/05/video/movie_300.mp4',
         category_slug: 'thriller'
     },
     {
@@ -140,8 +141,8 @@ const CATALOG = [
         type: 'serie',
         release_year: 2012,
         duration_minutes: 12,
-        poster_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+        poster_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=960&q=80',
+        video_url: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
         category_slug: 'science-fiction'
     },
     {
@@ -150,8 +151,8 @@ const CATALOG = [
         type: 'film',
         release_year: 2010,
         duration_minutes: 15,
-        poster_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+        poster_url: 'https://media.w3.org/2010/05/sintel/poster.png',
+        video_url: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
         category_slug: 'action'
     },
     {
@@ -160,8 +161,8 @@ const CATALOG = [
         type: 'film',
         release_year: 2008,
         duration_minutes: 10,
-        poster_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+        poster_url: 'https://media.w3.org/2010/05/bunny/poster.png',
+        video_url: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
         category_slug: 'comedie'
     },
     {
@@ -170,15 +171,14 @@ const CATALOG = [
         type: 'film',
         release_year: 2006,
         duration_minutes: 11,
-        poster_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
-        video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+        poster_url: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=960&q=80',
+        video_url: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4',
         category_slug: 'science-fiction'
     }
 ];
 
 async function runSeed() {
     try {
-        // 1. Insérer les 7 catégories sans doublon
         for (const cat of CATEGORIES) {
             await pool.query(
                 'INSERT IGNORE INTO categories (name, slug) VALUES (?, ?)',
@@ -189,14 +189,12 @@ async function runSeed() {
         const [catRows] = await pool.query('SELECT id, slug FROM categories');
         const slugToId = Object.fromEntries(catRows.map((c) => [c.slug, c.id]));
 
-        // 2. Créer un compte Administrateur de démonstration (admin@streamflix.fr / Admin123!)
         const adminHash = await bcrypt.hash('Admin123!', 10);
         await pool.query(
             'INSERT IGNORE INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)',
             ['AdminStreamFlix', 'admin@streamflix.fr', adminHash, 'admin']
         );
 
-        // 3. Mettre à jour ou ajouter les 16 films et séries du catalogue
         let inserted = 0;
         let updated = 0;
 
