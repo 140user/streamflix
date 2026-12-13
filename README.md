@@ -6,11 +6,11 @@ Projet de fin de formation réalisé par **Rehamnia Amine** pour le **Titre Prof
 
 ## 1. Architecture & Stack Technique
 
-- **Front-end (`client/`) :** React 18, Vite, React Router v6, HTML5 sémantique, CSS3 natif (Design Tokens, Mobile-First, accessibilité WCAG / RGAA, icônes vectorielles SVG).
-- **Back-end (`server/`) :** Node.js, Express 4 (architecture MVC : Routes → Middlewares → Contrôleurs → Services).
-- **Base de données (`database/`) :**
-  - **SQL relationnel (MySQL / MariaDB) :** Utilisateurs, catégories, catalogue vidéos, favoris (*Ma Liste*), historique de visionnage.
-  - **NoSQL orienté documents (`server/services/nosqlLogger.js`) :** Journalisation d'audit JSON sans schéma rigide pour tracer les connexions et opérations d'administration CRUD.
+- **Front-end (`client/`) :** React 18, Vite, React Router, HTML5 sémantique, CSS3 natif (Design Tokens 3 couches, Mobile-First, accessibilité WCAG / RGAA, icônes vectorielles SVG).
+- **Back-end (`server/`) :** Node.js, Express 4 (architecture MVC : Routes → Middlewares → Contrôleurs → Modèles / Services).
+- **Bases de données (`database/` & `server/models/`) :**
+  - **SQL relationnel (MySQL / MariaDB) :** Utilisateurs, catégories, catalogue vidéos, favoris (*Ma Liste*), historique de visionnage (`mysql2/promise`).
+  - **SGBD NoSQL orienté documents (MongoDB via Mongoose) :** Collection `activity_logs` (`server/models/ActivityLog.js` + `server/services/nosqlLogger.js`) avec index B-Tree composé `{ timestamp: -1, event: 1 }`, index TTL RGPD (90 jours) et basculement gracieux local en cas d'indisponibilité du démon `mongod`.
 
 ---
 
@@ -20,7 +20,7 @@ Projet de fin de formation réalisé par **Rehamnia Amine** pour le **Titre Prof
 2. **Réaliser des interfaces statiques web et web mobile :** Balises HTML5 sémantiques, attributs ARIA, contrastes élevés, zones tactiles ≥ 44px, support `prefers-reduced-motion`.
 3. **Développer la partie dynamique des interfaces :** Recherche et filtres multi-critères temps réel, lecteur vidéo HTML5, gestion interactive des favoris, FAQ accordéon, bandeau RGPD.
 4. **Mettre en place une base de données relationnelle :** Schéma 3NF InnoDB (`utf8mb4`), clés étrangères et contraintes d'intégrité référentielle (`database/schema.sql`).
-5. **Développer des composants d'accès aux données SQL et NoSQL :** Pool `mysql2/promise` avec requêtes préparées (`?`) + composant NoSQL documentaire JSON pour les logs d'activité.
+5. **Développer des composants d'accès aux données SQL et NoSQL :** Pool `mysql2/promise` avec requêtes préparées (`?`) + SGBD NoSQL **MongoDB** (modèle ODM `Mongoose`, requêtes filtrées `find().sort().limit().lean()`, indexation et TTL) pour les journaux d'activité métier.
 6. **Développer des composants métier côté serveur :** Authentification JWT par cookie `HttpOnly`, contrôle de rôle RBAC (`user` / `admin`), CRUD complet du catalogue (Créer, Lire, Modifier, Supprimer).
 
 ---
@@ -39,6 +39,7 @@ Projet de fin de formation réalisé par **Rehamnia Amine** pour le **Titre Prof
 ### Prérequis
 - Node.js (v18+)
 - MySQL ou MariaDB (Laragon / XAMPP / WAMP)
+- MongoDB Community Server (port `27017` par défaut — optionnel en développement local grâce au mode tampon automatique)
 
 ### Étape 1 — Base de données
 Importez `database/schema.sql` dans MySQL/phpMyAdmin (puis `database/seed.sql`, ou utilisez le script de seed automatique ci-dessous).

@@ -14,9 +14,10 @@ client/.env
 dist/
 build/
 
-# Logs et fichiers système
+# Logs, livrables PDF/HTML locaux et fichiers système
 *.log
 npm-debug.log*
 server/logs/
+docs/
 .DS_Store
 Thumbs.db

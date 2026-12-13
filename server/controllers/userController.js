@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { logEvent } = require('../services/nosqlLogger');
 
 // Récupérer la liste des favoris de l'utilisateur connecté
 exports.getFavorites = async (req, res) => {
@@ -91,7 +92,7 @@ exports.addToHistory = async (req, res) => {
             return res.status(400).json({ message: 'Identifiant vidéo invalide.' });
         }
 
-        const [exists] = await pool.query('SELECT id FROM videos WHERE id = ?', [videoId]);
+        const [exists] = await pool.query('SELECT id, title FROM videos WHERE id = ?', [videoId]);
         if (exists.length === 0) {
             return res.status(404).json({ message: 'Vidéo introuvable.' });
         }
@@ -100,6 +101,13 @@ exports.addToHistory = async (req, res) => {
             'INSERT INTO watch_history (user_id, video_id) VALUES (?, ?)',
             [req.user.id, videoId]
         );
+
+        await logEvent('VIDEO_WATCHED', {
+            userId: req.user.id,
+            videoId,
+            title: exists[0].title
+        });
+
         res.status(201).json({ message: 'Historique mis à jour.' });
     } catch (error) {
         console.error('Erreur addToHistory:', error);

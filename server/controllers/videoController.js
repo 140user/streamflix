@@ -112,11 +112,12 @@ exports.getCategories = async (req, res) => {
     }
 };
 
-// [ADMIN] Consulter le journal d'activité NoSQL
+// [ADMIN] Consulter le journal d'activité NoSQL (MongoDB / Mongoose)
 exports.getAuditLogs = async (req, res) => {
     try {
-        const logs = await readLogs();
-        res.json({ logs: logs.slice(0, 15) });
+        const { event = '', limit = 15 } = req.query;
+        const { logs, storageEngine } = await readLogs({ event, limit });
+        res.json({ logs, storageEngine });
     } catch (error) {
         console.error('Erreur getAuditLogs:', error);
         res.status(500).json({ message: 'Erreur lecture des journaux NoSQL.' });

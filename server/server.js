@@ -6,6 +6,7 @@ const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/authRoutes');
 const videoRoutes = require('./routes/videoRoutes');
 const userRoutes = require('./routes/userRoutes');
+const { connectMongoDB, isMongoConnected } = require('./config/mongodb');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -41,7 +42,11 @@ app.get('/', (req, res) => {
 
 // Route de test de santé de l'API
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'OK', message: 'API StreamFlix opérationnelle' });
+    res.json({
+        status: 'OK',
+        message: 'API StreamFlix opérationnelle',
+        nosqlMongoConnected: isMongoConnected()
+    });
 });
 
 // Routes métier
@@ -54,7 +59,9 @@ app.use('/api', (req, res) => {
     res.status(404).json({ message: 'Route API introuvable.' });
 });
 
-// Démarrage du serveur
-app.listen(PORT, () => {
-    console.log(`Serveur StreamFlix démarré sur http://localhost:${PORT}`);
+// Connexion au SGBD NoSQL MongoDB puis démarrage du serveur HTTP
+connectMongoDB().finally(() => {
+    app.listen(PORT, () => {
+        console.log(`Serveur StreamFlix démarré sur http://localhost:${PORT}`);
+    });
 });

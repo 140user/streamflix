@@ -17,21 +17,37 @@ export default function AdminPage() {
   const [videos, setVideos] = useState([]);
   const [categories, setCategories] = useState([]);
   const [logs, setLogs] = useState([]);
+  const [storageEngine, setStorageEngine] = useState('MongoDB');
+  const [logFilter, setLogFilter] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [message, setMessage] = useState('');
 
+  const loadLogs = (eventType = logFilter) => {
+    const query = eventType ? `?event=${encodeURIComponent(eventType)}&limit=15` : '?limit=15';
+    apiFetch(`/videos/admin/logs${query}`)
+      .then((d) => {
+        setLogs(d.logs || []);
+        if (d.storageEngine) setStorageEngine(d.storageEngine);
+      })
+      .catch(console.error);
+  };
+
   const loadData = () => {
     apiFetch('/videos').then((d) => setVideos(d.videos)).catch(console.error);
     apiFetch('/videos/categories').then((d) => setCategories(d.categories)).catch(console.error);
-    apiFetch('/videos/admin/logs').then((d) => setLogs(d.logs)).catch(console.error);
+    loadLogs(logFilter);
   };
 
   useEffect(() => {
     loadData();
   }, []);
+
+  useEffect(() => {
+    loadLogs(logFilter);
+  }, [logFilter]);
 
   const resetForm = () => {
     setEditingId(null);
@@ -240,12 +256,34 @@ export default function AdminPage() {
         ))}
       </div>
 
-      {/* Journal d'activité NoSQL (Compétence 5 DWWM) */}
+      {/* Journal d'activité NoSQL MongoDB (Compétence 5 DWWM) */}
       <section>
-        <h2 style={{ marginBottom: '0.5rem', fontSize: '1.3rem' }}>Journal d'activité récent (NoSQL)</h2>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginBottom: '1rem' }}>
-          Événements stockés sous forme de documents JSON sans schéma fixe.
-        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
+          <div>
+            <h2 style={{ marginBottom: '0.25rem', fontSize: '1.3rem' }}>Journal d'activité récent (SGBD NoSQL MongoDB)</h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem' }}>
+              Moteur actif : <strong style={{ color: 'var(--accent-bright)' }}>{storageEngine}</strong> — documents indexés par <code>timestamp</code> et <code>event</code>.
+            </p>
+          </div>
+          <div style={{ minWidth: '210px' }}>
+            <label htmlFor="admin-log-filter" className="sr-only">Filtrer par événement NoSQL</label>
+            <select
+              id="admin-log-filter"
+              aria-label="Filtrer les journaux NoSQL par événement"
+              className="input-field"
+              value={logFilter}
+              onChange={(e) => setLogFilter(e.target.value)}
+            >
+              <option value="">Tous les événements</option>
+              <option value="USER_LOGIN">Connexions (USER_LOGIN)</option>
+              <option value="USER_REGISTERED">Inscriptions (USER_REGISTERED)</option>
+              <option value="VIDEO_CREATED">Ajouts catalogue (VIDEO_CREATED)</option>
+              <option value="VIDEO_UPDATED">Modifications (VIDEO_UPDATED)</option>
+              <option value="VIDEO_DELETED">Suppressions (VIDEO_DELETED)</option>
+              <option value="VIDEO_WATCHED">Visionnages (VIDEO_WATCHED)</option>
+            </select>
+          </div>
+        </div>
         {logs.length === 0 ? (
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Aucun événement enregistré pour le moment.</p>
         ) : (
