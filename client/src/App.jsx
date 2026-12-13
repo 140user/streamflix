@@ -10,10 +10,11 @@ import VideoDetailPage from './pages/VideoDetailPage';
 import MyListPage from './pages/MyListPage';
 import AdminPage from './pages/AdminPage';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
+import SeoHead from './components/SeoHead';
 
 function ProtectedRoute({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
-  if (loading) return <p className="container" style={{ padding: '2rem 1.25rem' }}>Chargement...</p>;
+  if (loading) return <div className="container" style={{ padding: '2rem 1.25rem' }}>Vérification de session...</div>;
   if (!user) return <Navigate to="/login" replace />;
   if (adminOnly && user.role !== 'admin') return <Navigate to="/" replace />;
   return children;
@@ -21,7 +22,8 @@ function ProtectedRoute({ children, adminOnly = false }) {
 
 function NotFoundPage() {
   return (
-    <main className="container" style={{ padding: '4rem 1.25rem', textAlign: 'center' }}>
+    <main id="main-content" className="container" style={{ padding: '4rem 1.25rem', textAlign: 'center' }}>
+      <SeoHead title="Page introuvable (404)" noindex />
       <h1 style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>Page introuvable (404)</h1>
       <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
         La page que vous recherchez n'existe pas ou a été déplacée.
@@ -37,6 +39,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <a href="#main-content" className="skip-link">
+          Aller au contenu principal
+        </a>
         <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />

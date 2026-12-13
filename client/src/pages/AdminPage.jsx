@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../services/api';
+import SeoHead from '../components/SeoHead';
 
 const INITIAL_FORM = {
   title: '',
@@ -18,6 +19,8 @@ export default function AdminPage() {
   const [logs, setLogs] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(INITIAL_FORM);
+  const [submitting, setSubmitting] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [message, setMessage] = useState('');
 
   const loadData = () => {
@@ -37,6 +40,8 @@ export default function AdminPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
     try {
       if (editingId) {
         await apiFetch(`/videos/${editingId}`, {
@@ -55,6 +60,8 @@ export default function AdminPage() {
       loadData();
     } catch (err) {
       setMessage(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -74,7 +81,9 @@ export default function AdminPage() {
   };
 
   const handleDelete = async (id) => {
+    if (deletingId) return;
     if (!window.confirm('Supprimer définitivement cette vidéo du catalogue ?')) return;
+    setDeletingId(id);
     try {
       await apiFetch(`/videos/${id}`, { method: 'DELETE' });
       if (editingId === id) resetForm();
@@ -82,11 +91,14 @@ export default function AdminPage() {
       loadData();
     } catch (err) {
       setMessage(err.message);
+    } finally {
+      setDeletingId(null);
     }
   };
 
   return (
-    <main className="container" style={{ padding: '2.25rem 1.25rem' }}>
+    <main id="main-content" className="container" style={{ padding: '2.25rem 1.25rem' }}>
+      <SeoHead title="Administration du catalogue" canonicalPath="/admin" noindex />
       <h1 style={{ marginBottom: '1.5rem' }}>Administration du catalogue</h1>
       {message && (
         <div role="status" className="status-banner" style={{ marginBottom: '1.5rem' }}>
@@ -164,8 +176,12 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary">
-          {editingId ? 'Enregistrer les modifications' : 'Publier au catalogue'}
+        <button type="submit" disabled={submitting} className="btn btn-primary">
+          {submitting
+            ? 'Enregistrement...'
+            : editingId
+              ? 'Enregistrer les modifications'
+              : 'Publier au catalogue'}
         </button>
       </form>
 
@@ -212,11 +228,12 @@ export default function AdminPage() {
               </button>
               <button
                 type="button"
+                disabled={deletingId === v.id}
                 className="btn btn-secondary"
                 style={{ minHeight: '38px', padding: '0.4rem 0.85rem', fontSize: '0.85rem' }}
                 onClick={() => handleDelete(v.id)}
               >
-                Supprimer
+                {deletingId === v.id ? 'Suppression...' : 'Supprimer'}
               </button>
             </div>
           </div>
@@ -245,7 +262,7 @@ export default function AdminPage() {
             {logs.map((log) => (
               <div key={log.id} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem' }}>
                 <span>
-                  <strong style={{ color: 'var(--accent-hover)' }}>{log.event}</strong>
+                  <strong style={{ color: 'var(--accent-bright)' }}>{log.event}</strong>
                   {log.title ? ` — ${log.title}` : ''}
                   {log.username ? ` (${log.username})` : ''}
                 </span>

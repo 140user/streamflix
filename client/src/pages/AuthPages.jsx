@@ -1,28 +1,37 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import SeoHead from '../components/SeoHead';
 
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const justRegistered = Boolean(location.state?.registered);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setError('');
+    setSubmitting(true);
     try {
       await login(email, password);
       navigate('/');
     } catch (err) {
       setError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <main className="container" style={{ maxWidth: '440px', padding: '3.25rem 1.25rem' }}>
+    <main id="main-content" className="container" style={{ maxWidth: '440px', padding: '3.25rem 1.25rem' }}>
       <form
         onSubmit={handleSubmit}
         style={{
@@ -34,9 +43,16 @@ export function LoginPage() {
         }}
       >
         <h1 style={{ marginBottom: '0.4rem', fontSize: '1.75rem' }}>Connexion</h1>
+        <SeoHead title="Connexion" description="Connectez-vous à votre espace StreamFlix." canonicalPath="/login" noindex />
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
           Accédez à votre liste et reprenez vos lectures.
         </p>
+
+        {justRegistered && !error && (
+          <div role="status" className="status-banner" style={{ marginBottom: '1.25rem' }}>
+            Compte créé avec succès ! Connectez-vous pour commencer.
+          </div>
+        )}
 
         {error && (
           <div role="alert" className="status-banner" style={{ marginBottom: '1.25rem' }}>
@@ -81,7 +97,7 @@ export function LoginPage() {
                 transform: 'translateY(-50%)',
                 background: 'none',
                 border: 'none',
-                color: 'var(--accent-hover)',
+                color: 'var(--accent-bright)',
                 cursor: 'pointer',
                 fontSize: '0.82rem',
                 fontWeight: 600,
@@ -93,13 +109,13 @@ export function LoginPage() {
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-          Se connecter
+        <button type="submit" disabled={submitting} className="btn btn-primary" style={{ width: '100%' }}>
+          {submitting ? 'Connexion en cours...' : 'Se connecter'}
         </button>
 
         <p style={{ marginTop: '1.25rem', fontSize: '0.9rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
           Pas encore de compte ?{' '}
-          <Link to="/register" style={{ color: 'var(--accent-hover)', fontWeight: 600 }}>
+          <Link to="/register" style={{ color: 'var(--accent-bright)', fontWeight: 600 }}>
             Créer un compte
           </Link>
         </p>
@@ -115,21 +131,26 @@ export function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setError('');
+    setSubmitting(true);
     try {
       await register(username, email, password);
-      navigate('/login');
+      navigate('/login', { state: { registered: true } });
     } catch (err) {
       setError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <main className="container" style={{ maxWidth: '440px', padding: '3.25rem 1.25rem' }}>
+    <main id="main-content" className="container" style={{ maxWidth: '440px', padding: '3.25rem 1.25rem' }}>
       <form
         onSubmit={handleSubmit}
         style={{
@@ -141,6 +162,7 @@ export function RegisterPage() {
         }}
       >
         <h1 style={{ marginBottom: '0.4rem', fontSize: '1.75rem' }}>Inscription</h1>
+        <SeoHead title="Inscription" description="Créez votre compte gratuit sur StreamFlix." canonicalPath="/register" noindex />
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
           Créez votre espace StreamFlix en quelques secondes.
         </p>
@@ -202,7 +224,7 @@ export function RegisterPage() {
                 transform: 'translateY(-50%)',
                 background: 'none',
                 border: 'none',
-                color: 'var(--accent-hover)',
+                color: 'var(--accent-bright)',
                 cursor: 'pointer',
                 fontSize: '0.82rem',
                 fontWeight: 600,
@@ -214,13 +236,13 @@ export function RegisterPage() {
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-          Créer mon compte
+        <button type="submit" disabled={submitting} className="btn btn-primary" style={{ width: '100%' }}>
+          {submitting ? 'Création en cours...' : 'Créer mon compte'}
         </button>
 
         <p style={{ marginTop: '1.25rem', fontSize: '0.9rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
           Déjà un compte ?{' '}
-          <Link to="/login" style={{ color: 'var(--accent-hover)', fontWeight: 600 }}>
+          <Link to="/login" style={{ color: 'var(--accent-bright)', fontWeight: 600 }}>
             Se connecter
           </Link>
         </p>
